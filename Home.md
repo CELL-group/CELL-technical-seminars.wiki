@@ -1,4 +1,26 @@
 # State of the art single-cell analyses wiki
+## Table of content
+  * [General overview](#general-overview)
+  * [Demultiplexing](#demultiplexing)
+    + [Techno dedicated tools](#techno-dedicated-tools)
+    + [Flexible tools](#flexible-tools)
+  * [Quality control (filtering out bad signal)](#quality-control--filtering-out-bad-signal-)
+    + [Read/UMI count per BC](#read-umi-count-per-bc)
+    + [Gene count per BC](#gene-count-per-bc)
+    + [Fraction of mitoRNA / ERCC / spike-in RNA](#fraction-of-mitorna---ercc---spike-in-rna)
+    + [Tools](#tools)
+    + [Methods](#methods)
+    + [Doublet detection](#doublet-detection)
+    + [Pitfall & recommendations](#pitfall---recommendations)
+  * [Normalization (equalizing kept signal)](#normalization--equalizing-kept-signal-)
+    + [Library size normalization](#library-size-normalization)
+    + [Deconvolution normalization](#deconvolution-normalization)
+    + [Spike-ins normalization](#spike-ins-normalization)
+    + [Downsampling](#downsampling)
+    + [Dropout](#dropout)
+    + [Log(x + 1) transform](#log-x---1--transform)
+    + [Gene normalization](#gene-normalization)
+
 This wiki aims at documenting the several single-cell common analysis steps and keep it as much as possible up to date. The objectives are:
 - to share consensual know-how: choose the appropriate method for each objective
 - to warn about pitfalls
