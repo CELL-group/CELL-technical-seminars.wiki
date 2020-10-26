@@ -51,6 +51,7 @@ The goal is to remove low-quality cells at an early stage to clean downstream an
 - Cells affected by failure in lib prep (inefficient RT or PCR)
 - Doublets
 Some simple metrics are usually used.
+By the end, we expect to have a matrix of counts (usually cells as columns and genes as rows).
 
 ### Read/UMI count per BC
 Reads with the same UMI and BC are PCR duplicates (except at very large depth, tools such as alevin work at transcript-level). They are, most of the times, not of interest for downstream analyses and should be deduplicated. For further discussion, we'll consider UMI counts instead of read counts.
@@ -103,3 +104,55 @@ There are also more advanced methods but they are less obvious to interpret:
 - QC thresholds should be determined separately for each sample to account for sample quality differences.
 
 ## Normalization (equalizing kept signal)
+The goal is to eliminate counts sampling effect (cell-specific biases: cDNA capture or PCR amplification efficiency attributable to the difficulty of creating a consistent library from minimal starting material) and obtain correct relative gene expression abundance between cells driven by biology and not technical noise.
+
+Depending on the study, either we want all genes to be weighted equally for downstream analyses or the magnitude of expression of a gene is an informative proxy for the importance of the gene and we want to keep this information.
+
+Depending on the kind of data, full length or 3'-enrichment, the gene length might be taken into consideration in the normalization process (e.g. TPM).
+
+There is no perfect method and this step should be done carefully. Normalization is a very important step regarding downstream analyses. There is a tool, [scone](https://bioconductor.org/packages/release/bioc/vignettes/scone/inst/doc/sconeTutorial.html), that propose to help the normalization workflow to choose:
+"scone supports a rational, data-driven framework for assessing the efficacy of various normalization workflows, encouraging users to explore trade-offs inherent to their data prior to finalizing their data normalization strategy. We provide an interface for running multiple normalization workflows in parallel, and we offer tools for ranking workflows and visualizing study-specific trade-offs.".
+
+### Library size normalization
+This consists in having all cells with the same total UMI count (for example to the median cell UMI count). The library size factor is defined such as the mean size factor across all cells is 1. It assumes that any up-regulation in a DE group of genes is compensated by a down-regulation in another one. Though library size normalization is usually sufficient to exploratory analyses where the aim is to cluster and identify clusters marker genes.
+
+### Deconvolution normalization
+A compositional bias is often present when imbalance exists between groups of DE genes. If a gene X is up-regulated in a cell A compared to the cell B, then either (i) more sequencing resources are devoted to X than to others non-DE genes or (ii) more reads from X are inflating the library size . In both cases, the non-DE genes expression value is decreased (in the 2nd case, the scaling factor will be more important and decrease more the non-DE genes).
+
+The assumption is that most of the genes are non-DE. Thus, any differences across the expression of the non-DE majority of genes can be used to decipher technical noise. To overcome the zero and low counts abundance, these methods pool counts from many similar cells for a more accurate size factor estimation. Pool-based size factors are then "deconvolved" into cell-based factors and applied.
+
+### Spike-ins normalization
+Spike-ins (especially ERCCs) have supposedly been added to the cell in a constant quantity. Their detection per cell can then be used to determine the scaling factor. The differences in library sizes (independent of sampling) are preserved and no assumption is made about the absence of many DE genes. Though the assumption is that spike-ins suffer from biases in the same relative manner as endogenous genes. Spike-ins normalization should be used when different total counts per cell is an information that has to be preserved for downstream analyses. the compositional.
+
+### Downsampling
+If we assume that all cell initially contain an equal number of mRNA molecules and count depth differences only stem from sampling, downsampling is a solution. However, it increases technical dropout. Thus, downsampling can deliver a more realistic representation of what cellular expression profiles would look like at similar count depths.
+
+### Dropout
+Fighting dropout aims at replacing zero counts with appropriate values. Some people showed that it improves gene-gene correlations. This step can be integrated with normalization or batch correction steps.
+
+Be careful with the expected data, some methods require normalized ones whereas others expect data following a negative binomial distribution (raw data). There is a high risk of over or under-correcting so the decision to tackle dropout should be well considered.
+
+Approaches:
+* pool-based size factors (MAGIC, scImpute)
+* negative binomial model parameter estimations (SAVER)
+* neural network (DCA, scVI)
+
+![Neural network](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/DCA.png)
+
+Tools:
+* MAGIC (van Dijk et al. 2018): input raw data
+* DCA (Eraslan et al. 2019): a deep count autoencoder network (DCA), input raw data
+* scVI (Lopez et al. 2018): stochastic optimization and deep neural networks to aggregate information across similar cells and genes and to approximate the distributions that underlie observed expression values
+* SAVER (Huang et al. 2018): SAVER assumes that the count of each gene in each cell follows a Poisson-Gamma mixture, also known as a negative binomial model. Instead of specifying the Gamma prior, we estimate the prior parameters in an empirical Bayes-like approach with a Poisson Lasso regression using the expression of other genes as predictors. Once the prior parameters are estimated, SAVER outputs the posterior distribution of the true expression, which quantifies estimation uncertainty, and the posterior mean is used as the SAVER recovered expression value. Input both raw or normalized data but better with the latter.
+* scImpute (Li et al. 2018): input normalized data
+
+### Log(x + 1) transform
+After normalization, count matrices are typically log(x + 1)-transformed which has 3 important effects:
+* distances between expression values are log fold changes ("10 vs 50" is more interesting than "1100 vs 1000"), this is important in downstream procedures based on Euclidean distances, which includes many forms of clustering and dimensionality reduction
+* mitigates (but not remove) the mean-variance relationship
+* reduces the skewness of data to approximate the fact that there are normally distributed (they are actually log-normally distributed)
+
+In [this video](https://www.youtube.com/watch?v=IOe0X-q7FtE), it is recommended to use Freeman-Tuckey transformation (√x + √(x+1)) which crushes less the highly expressed genes.
+
+### Gene normalization
+In the same way that cell are normalized, gene counts can also be if we want them to be equally weighted for downstream analysis (not if the magnitude of expression is important). The principle is to scale gene counts to have zero mean and unit variance. There is currently no consensus on this question.
