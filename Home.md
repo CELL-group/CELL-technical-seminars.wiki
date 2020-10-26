@@ -178,3 +178,36 @@ In [this video](https://www.youtube.com/watch?v=IOe0X-q7FtE), it is recommended 
 
 ### Gene normalization
 In the same way that cell are normalized, gene counts can also be if we want them to be equally weighted for downstream analysis (not if the magnitude of expression is important). The principle is to scale gene counts to have zero mean and unit variance. There is currently no consensus on this question.
+
+## Data correction
+While normalization tackles count sampling effect, data still contain some unwanted biological and technical variability.
+
+### Biological variability
+The main biological effect is related to cell cycle. Scanpy and Seurat propose a simple linear regression against a cell cycle score (from a list of marker genes). There also are more complex mixture models like [f-scLVM](https://pythonhosted.org/fscLVM/index.html). These methods can also be applied to other known biological variability such as mitochondrial gene expression.
+
+It is recommended to regress out for this effect mainly for trajectory inference analyses. This, as usual, highly depend on the goal of the study and should be processed with care. For example, it has been argued that variation in cell size accounts for the transcriptomic effect attributed to cell cycle.  Thus, cell cycle can be already partially corrected by normalization.
+
+### Technical variability
+The batch effect is a technical variation among samples or cells in the same experiment. Usually, it's corrected in a linear way where the batch contribution in both mean and variance is taken into account. The tool [ComBat](https://rdrr.io/bioc/sva/man/ComBat.html), that was designed for bulk sequencing has been shown to perform well for single-cell.
+
+![Batch correction](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Batch_correction.png | width=48)
+
+## Data integration
+Data integration combines datasets from different origins. It is usually performed through non-linear methods with tools like:
+* CCA
+* MNN
+* Scanorama
+* RISC
+* scGen
+* LIGER
+* BBKNN
+* Harmony
+* etc.
+
+### Pitfalls & recommendations
+* Correct biological effect for trajectory inference and if other biological phenomenon of interest are not masked by the process
+* Regress out technical and biological effects jointly rather than serially.
+* Luecken et al. 2019 recommend performing batch correction via ComBat if cell type and state compositions between batches are consistent.
+* Data integration and batch correction should be performed by different methods. Data integration tools may over-correct simple batch effects.
+* Users should be cautious of signals found only after expression recovery. Exploratory analysis may be best performed without this step.
+* Be careful with expected input data (normalized or raw counts).
