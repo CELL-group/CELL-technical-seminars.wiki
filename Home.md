@@ -37,7 +37,7 @@ Good resources:
 ## General overview
 Errors and non-linearity are introduced at different steps and in different ways during library preparation and sequencing. These errors has to be corrected _in silico_ afterwards.
 
-![General overview](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/sc_errors_introduction.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/sc_errors_introduction.png">
 
 ## Demultiplexing
 There are two steps of demultiplexing. The first one is to demultiplex the different lanes that might have been multiplexed during Illumina sequencing. This is adressed by Illumina bcl2fastq tool.
@@ -83,13 +83,13 @@ For different reasons, a BC can have a low UMI count. It is thus considered low-
 - the histogram of weighted UMI counts (number of UMIs per BC vs. total sum of UMIs for this cardinality)
 - the "knee" plot where the population above the knee represents "true signal"
 
-![Weighted UMI per BC](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/UMI_per_BC.png)
-![UMI per BC (knee plot)](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/UMI_per_BC.knee.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/UMI_per_BC.png">
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/UMI_per_BC.knee.png">
 
 ### Gene count per BC
 Most of the times, cells with a low unique gene count have suffered from a problem during the sequencing process and we want to filter them out. A threshold can be decided based on the frequency plot of cell unique gene counts.
 
-![Genes per BC](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Genes_per_BC.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Genes_per_BC.png">
 
 ### Fraction of mitoRNA / ERCC / spike-in RNA
 Several "external markers" can be used to detect low quality cells:
@@ -107,7 +107,7 @@ Several "external markers" can be used to detect low quality cells:
 * A priori knowledge (e.g. expected number of cells)
 * Data-driven: with MADs (median absolute deviations)
 
-![MADs](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/MADs.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/MADs.png">
 
 There are also more advanced methods but they are less obvious to interpret:
 * PCA-based approaches
@@ -121,7 +121,7 @@ There are also more advanced methods but they are less obvious to interpret:
 ### Pitfall & recommendations
 - Perform QC for the number of genes, the count depth and the fraction of mitoRNA. Consider these covariates jointly instead of separately.
 
-![Joint plot](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Mito_fraction.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Mito_fraction.png">
 
 - Be as permissive of QC thresholding as possible, and revisit QC if downstream clustering cannot be interpreted.
 - QC thresholds should be determined separately for each sample to account for sample quality differences.
@@ -160,7 +160,7 @@ Approaches:
 * negative binomial model parameter estimations (SAVER)
 * neural network (DCA, scVI)
 
-![Neural network](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/DCA.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/DCA.png">
 
 Tools:
 * MAGIC (van Dijk et al. 2018): input raw data
@@ -191,7 +191,7 @@ It is recommended to regress out for this effect mainly for trajectory inference
 ### Technical variability
 The batch effect is a technical variation among samples or cells in the same experiment. Usually, it's corrected in a linear way where the batch contribution in both mean and variance is taken into account. The tool [ComBat](https://rdrr.io/bioc/sva/man/ComBat.html), that was designed for bulk sequencing has been shown to perform well for single-cell.
 
-![Batch correction](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Batch_correction.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Batch_correction.png" width="800">
 
 ## Data integration
 Data integration combines datasets from different origins. It is usually performed through non-linear methods with tools like:
@@ -244,26 +244,26 @@ Dimensionalty reduction identifies the few dimensions (which are very less numer
 * D: UMAP
 * E: Force-directed graph
 
-![Visualizations.png](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Visualizations.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Visualizations.png">
 
 ### PCA
 PCA is a linear method which means that is allow a consistent interpretation across all regions. It will not introduce artificial structure but is usually unsatisfactory to visualize complex populations on the two first components only. Looking at the few first components pairwise can sometimes help.
 
-![PCA](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-1.png)
-![PCA pairwise](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-multi-1.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-1.png" width="500">
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-multi-1.png" width="500">
 
 To identify the interesting number of components, it is possible to:
 * using technical noise, keeping the top set that explain 80% of the variance
 * find the elbow point (plot of the variance explained by successive PCs)
 
-![Elbow](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/elbow-1.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/elbow-1.png" width="500">
 
 PCA can be used as a pre-processing for non-linear dimensionality reduction methods.
 
 ### NMF (non-negative matrix factorization)
 There is also the NMF method that is less visual but still does dimensionality reduction. The principle is to approximate the count matrix but the product of two lower-rank matrices W and H. The main benefice over PCA is that the individual factors can be directly interpreted based on the identity of the highly weighted genes in the basis matrix W and the affected cells in the coordinate matrix H. The top ranking genes for each factor may be assigned a biological meaning. It provides a fast alternative to characterize population heterogeneity compared to clustering and marker gene detection. But there is no guarantee that each factor represents on orthogonal biological process. It tends to assign higher weight to high-abundance genes. "Orchestrating" tends to prefer PCA for general-purpose dimensionality reduction given that the interpretability is usually not a critical feature. But NMF can provide another perspective for a sanity check. For example, we would hope that any identified clusters and marker genes would correspond to large values in the W and H matrices for the relevant factors.
 
-![NMF](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/heat-nmf-zeisel-1.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/heat-nmf-zeisel-1.png" width="800">
 
 ### t-SNE
 t-SNE, a non-linear method, stands for t-distributed neighbor embedding and focuses on local similarity at the expense of global structure. Despite its great interest, it has several issues:
@@ -272,7 +272,7 @@ t-SNE, a non-linear method, stands for t-distributed neighbor embedding and focu
 * it is advisable to test different perplexity values
 * it inflates the dense clusters and compress sparse ones (size is not an accurate subpopulation heterogeneity measure)
 
-![t-SNE](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/tsne-perplexity-1.png)
+<img src="https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/tsne-perplexity-1.png">
 
 ### UMAP
 UMAP stands for Uniform Manifold Approximation and Projection and is another non-linear method, alternative to the force-directed graph layout. It's the one advised by Luecken for exploratory visualization. In comparison with t-SNE:
