@@ -20,6 +20,7 @@
     + [Dropout](#dropout)
     + [Log(x + 1) transform](#log-x---1--transform)
     + [Gene normalization](#gene-normalization)
+<hr>
 
 This wiki aims at documenting the several single-cell common analysis steps and keep it as much as possible up to date. The objectives are:
 - to share consensual know-how: choose the appropriate method for each objective
@@ -190,7 +191,7 @@ It is recommended to regress out for this effect mainly for trajectory inference
 ### Technical variability
 The batch effect is a technical variation among samples or cells in the same experiment. Usually, it's corrected in a linear way where the batch contribution in both mean and variance is taken into account. The tool [ComBat](https://rdrr.io/bioc/sva/man/ComBat.html), that was designed for bulk sequencing has been shown to perform well for single-cell.
 
-![Batch correction](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Batch_correction.png | width=48)
+![Batch correction](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Batch_correction.png)
 
 ## Data integration
 Data integration combines datasets from different origins. It is usually performed through non-linear methods with tools like:
@@ -211,3 +212,71 @@ Data integration combines datasets from different origins. It is usually perform
 * Data integration and batch correction should be performed by different methods. Data integration tools may over-correct simple batch effects.
 * Users should be cautious of signals found only after expression recovery. Exploratory analysis may be best performed without this step.
 * Be careful with expected input data (normalized or raw counts).
+
+## Feature selection
+To go further in the analysis, it is often necessary to select genes of interest in order to keep useful information about biology and remove random noise. Moreover, working on a smaller number of genes will lower the computation time and resources needed and ease vizualisation.
+
+There are several approaches to select the genes to keep further in the analysis.
+
+### Highly variable genes (HGVs)
+Highly variable genes, usually between 1k and 5k, should be chosen after technical data correction. The assumption is that the expression profile of most genes  is dominated by technical noise. But one should keep in mind that there can be exceptions:
+* there can also be uninteresting biological variations (e.g. transcriptional bursting)
+* case of a strong up-regulation of cell-type specific genes at a particular abundance (when gene expression is binned)
+* etc.
+
+There are several methods to determine the HGVs:
+* In Scanpy and Seurat, genes are binned according to their mean expression and, in each bin, genes with the highest variance-to-mean ratio are selected as HGVs.
+* The variance of log counts have the benefit of arise from the values that will be used downstream (clustering, dimensionality reduction). The total variance of each gene is broken into technical and biological components.
+* It is also possible to define them thanks to the squared coefficient of variation which is closely related to the dispersion parameter of the negative binomial distribution in packages like edgeR and DESeq2. In practice, it is the quantification of the deviation from the trend in terms of the ratio of its CV² to the fitted value of the trend at its abundance.
+* When we face very heterogeneous populations (possibly across merged datasets), we can keep all the genes above the trend if we fear to ignore marker genes for low-abundance subpopulations. This gives the chance to secondary structures to show up but is less predictable in terms of geneset size.
+* It's also possible to keep an a priori genes of interest list to focus on specific aspects of biology heterogeneity that may be hidden when using unsupervised methods. With the downside of a limited capacity to novel/unexpected variations.
+
+Variance of log-counts vs squared coefficient of variation:
+* CV² tends to give higher rank to low-abundance HVGs driven by upregulation in rare subpopulations (variance increase on the raw scale > log-scale).
+* However, the variation described by the CV² is less directly relevant to downstream procedures operating on the log-counts, and the reliance on the ratio can assign high rank to uninteresting genes with low absolute variance.
+* “Orchestrating” generally prefer the use of the variance of log-counts.
+
+## Dimensionality reduction
+Dimensionalty reduction identifies the few dimensions (which are very less numerous than the gene count) describing the expression profiles. This will lower the computational needs and ease visualization. The goal is either to visualize (restricted to 2-3 dimensions) or to summarize the dataset. There a lot of manners to do it, some of which are linear, others non-linear:
+* A: PCA
+* B: t-SNE
+* C: Diffusion maps
+* D: UMAP
+* E: Force-directed graph
+
+![Visualizations.png](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/Visualizations.png)
+
+### PCA
+PCA is a linear method which means that is allow a consistent interpretation across all regions. It will not introduce artificial structure but is usually unsatisfactory to visualize complex populations on the two first components only. Looking at the few first components pairwise can sometimes help.
+
+![PCA](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-1.png)
+![PCA pairwise](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/zeisel-pca-multi-1.png)
+
+To identify the interesting number of components, it is possible to:
+* using technical noise, keeping the top set that explain 80% of the variance
+* find the elbow point (plot of the variance explained by successive PCs)
+
+![Elbow](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/elbow-1.png)
+
+PCA can be used as a pre-processing for non-linear dimensionality reduction methods.
+
+### NMF (non-negative matrix factorization)
+There is also the NMF method that is less visual but still does dimensionality reduction. The principle is to approximate the count matrix but the product of two lower-rank matrices W and H. The main benefice over PCA is that the individual factors can be directly interpreted based on the identity of the highly weighted genes in the basis matrix W and the affected cells in the coordinate matrix H. The top ranking genes for each factor may be assigned a biological meaning. It provides a fast alternative to characterize population heterogeneity compared to clustering and marker gene detection. But there is no guarantee that each factor represents on orthogonal biological process. It tends to assign higher weight to high-abundance genes. "Orchestrating" tends to prefer PCA for general-purpose dimensionality reduction given that the interpretability is usually not a critical feature. But NMF can provide another perspective for a sanity check. For example, we would hope that any identified clusters and marker genes would correspond to large values in the W and H matrices for the relevant factors.
+
+![NMF](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/heat-nmf-zeisel-1.png)
+
+### t-SNE
+t-SNE, a non-linear method, stands for t-distributed neighbor embedding and focuses on local similarity at the expense of global structure. Despite its great interest, it has several issues:
+* computationally intensive
+* it needs to be repeated several times to ensure that the results are representative
+* it is advisable to test different perplexity values
+* it inflates the dense clusters and compress sparse ones (size is not an accurate subpopulation heterogeneity measure)
+
+![t-SNE](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Wiki_images/tsne-perplexity-1.png)
+
+### UMAP
+UMAP stands for Uniform Manifold Approximation and Projection and is another non-linear method, alternative to the force-directed graph layout. It's the one advised by Luecken for exploratory visualization. In comparison with t-SNE:
+* it's much faster
+* it tends to have more compact visual clusters
+* it attempts to preserve more the global structure
+* it also has its own hyperparameters that affects the visualization (e.g. n_neighbors or min_dist)
