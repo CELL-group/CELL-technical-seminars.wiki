@@ -109,7 +109,7 @@ Most of the times, cells with a low unique gene count have suffered from a probl
 ### Fraction of mitoRNA / ERCC / spike-in RNA
 Several "external markers" can be used to detect low quality cells:
 * mitochondrial RNA: cells with a high fraction of mitoRNA can be perforated cells that lost cytoplasmic RNA or cells with a very high metabolic activity.
-* ERCC: exogenous RNA spike-in controls in different abundance developed by the External RNA Controls Consortium (ERCC). ERCC are supposed to be in constant (small) quantity compared to cell RNA.
+* ERCC: exogenous RNA spike-in controls in different abundance developed by the External RNA Controls Consortium (ERCC). ERCC are supposed to be in constant (small) quantity compared to cell RNA. Though [10X doesn't recommend](https://kb.10xgenomics.com/hc/en-us/articles/217263926-Can-ERCC-spike-ins-be-used-for-normalization-) to use them for normalization or at least to follow several recommandations if os.
 * Spike-in: same as above for user defined sequences.
 
 ### Tools
