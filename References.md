@@ -7,6 +7,9 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
   - Interesting control datasets
 
 ## Single-cell group talks
+- 19/11/20
+  - Identification of cell cycle phase for each cell (python package), Clarice Groeneveld
+  - Using cell cycle phases as a confounding factor in statistical models – motivation, how to and illustration, Andrei Zinovyev
 - 06/11/20
   - [Demultiplexing from FASTQ files to count matrix](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Blivet_Demultiplexing.pdf), Gaël Blivet
   - [Pre-processing of scRNAseq data: steps, motivations and limitations](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Becht_Pre-processing.pptx), Etienne Becht
