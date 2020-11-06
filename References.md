@@ -5,6 +5,17 @@ This page aims at keeping track of quality references regarding single-cell anal
 analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), Luecken et al. Molecular Systems Biology 2019
 - [Feature selection and dimension reduction for single-cell RNA-Seq based on a multinomial model](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1861-6), Townes et al. Genome Biology 2019
   - Interesting control datasets
+
+## Single-cell group talks
+- 06/11/20
+  - [Demultiplexing from FASTQ files to count matrix](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Blivet_Demultiplexing.pdf), Gaël Blivet
+  - [Pre-processing of scRNAseq data: steps, motivations and limitations](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Becht_Pre-processing.pptx), Etienne Becht
+- 24/09/20
+  - [Overview of scRNA-seq typical analytical steps with emphasize on known difficulties](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Blivet_QC.pdf), Gaël Blivet
+  - [Single-cell trajectories reconstruction: ideas, methods and problems](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Zinovyev_Trajectory.pdf), Andrei Zinovyev
+  - [Integration of single-cell transcriptome in retinoblastoma](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Jing_Data_integration.pdf), Jing Liu
+  - [Challenges in single-cell data analysis](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Fouche_Data_integration.pdf), Aziz Fouché
+
 ## Links
 ### Documentation
 - [Orchestrating Single-Cell Analysis with Bioconductor](https://osca.bioconductor.org/)
