@@ -27,8 +27,11 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
 - [How to perform PCA on single-cell RNA-Seq data in three simple steps](https://www.youtube.com/watch?v=IOe0X-q7FtE)
   - Recommended library scaling factor: cell median transcript count
   - Recommended data transformation method (instead of `log(x + 1)`): Freeman-Tuckey (`√x + √(x + 1)`)
-### Dataset
-- [10X 1k droplets ERCC, 2017](https://support.10xgenomics.com/single-cell-gene-expression/datasets/1.1.0/ercc?)
-  - ~250M reads
-  - ~1k droplets
-  - 92 ERCCs in various dilution in each droplet
+### Dataset resources
+- Portals
+  - [Broad Institute single cell portal](https://singlecell.broadinstitute.org/single_cell)
+- Individual datasets
+  - [10X 1k droplets ERCC, 2017](https://support.10xgenomics.com/single-cell-gene-expression/datasets/1.1.0/ercc?)
+    - ~250M reads
+    - ~1k droplets
+    - 92 ERCCs in various dilution in each droplet
