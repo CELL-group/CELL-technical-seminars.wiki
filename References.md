@@ -23,6 +23,7 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
 ### Documentation
 - [Orchestrating Single-Cell Analysis with Bioconductor](https://osca.bioconductor.org/)
   - Very complete and illustrated documentation on single-cell analysis through R
+- [List of software packages (and the people developing these methods) for single-cell data analysis](https://github.com/seandavi/awesome-single-cell)
 ### Talk
 - [How to perform PCA on single-cell RNA-Seq data in three simple steps](https://www.youtube.com/watch?v=IOe0X-q7FtE)
   - Recommended library scaling factor: cell median transcript count
