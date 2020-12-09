@@ -13,3 +13,9 @@
 **Twitter:** @cosgrove47
 
 **Website:** https://science.institut-curie.org/research/multiscale-physics-biology-chemistry/umr168-physical-chemistry/team-perie/
+
+## Mathieu Bahin (ESPCI)
+* **Bio**: I am an engineer working in collaboration with the LBC at ESPCI. I analyze and give feedback on sequencing data from home-made single-cell protocols.
+* **Areas of expertise**: computing cluster, sequencing, mapping.
+* **Technical skills**: RNA-seq analysis, demultiplexing, Python and bash.
+* **Contact details**: [Mail](https://github.com/mbahin/Minos/blob/master/mail.png), [GitHub account](https://github.com/mbahin)
