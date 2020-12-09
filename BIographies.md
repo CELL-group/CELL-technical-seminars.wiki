@@ -14,6 +14,13 @@
 
 **Website:** https://science.institut-curie.org/research/multiscale-physics-biology-chemistry/umr168-physical-chemistry/team-perie/
 
+## Jason Cosgrove (Institut Curie, UMR168)
+* **Bio**: I am a postdoctoral researcher in the Perié team at Institut Curie using single cell (experimental and computational) approaches to study hematopoiesis.
+* **Areas of expertise**:immunometabolism and systems biology
+* **Technical skills**: single cell transcriptomics, network analysis, agent-based modelling, R and Java.
+* **Contact details**: [Mail]jason.cosgrove@curie.fr, [GitHub account](https://github.com/jasoncosgrove47)
+
+
 ## Mathieu Bahin (ESPCI)
 * **Bio**: I am an engineer working in collaboration with the LBC at ESPCI. I analyze and give feedback on sequencing data from home-made single-cell protocols.
 * **Areas of expertise**: computing cluster, sequencing, mapping.
