@@ -1,4 +1,4 @@
-**Researcher: **Jason Cosgrove (UMR 168, Institut Curie)
+**Researcher:** Jason Cosgrove (UMR 168, Institut Curie)
  
 **Bio:** I am a postdoctoral researcher in the Perié team at Institut Curie using single cell (experimental and computational) approaches to study hematopoiesis.
  
