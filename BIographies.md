@@ -2,7 +2,7 @@
  
 **Bio:** I am a postdoctoral researcher in the Perié team at Institut Curie using single cell (experimental and computational) approaches to study hematopoiesis.
  
-_Areas of expertise:_ stem cell biology, systems biology, and immunology.
+**Areas of expertise:** stem cell biology, systems biology, and immunology.
  
 **Technical skills:** single cell transcriptomics, network analysis, agent-based modelling, R and Java.
  
