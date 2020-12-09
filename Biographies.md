@@ -1,7 +1,7 @@
 
 ## Jason Cosgrove (Institut Curie, UMR168)
 * **Bio**: I am a postdoctoral researcher in the Perié team at Institut Curie using single cell (experimental and computational) approaches to study hematopoiesis.
-* **Areas of expertise**:immunometabolism and systems biology
+* **Areas of expertise**: immunometabolism and systems biology
 * **Technical skills**: single cell transcriptomics, network analysis, agent-based modelling, R and Java.
 * **Contact details**: [Mail](jason.cosgrove@curie.fr), [GitHub account](https://github.com/jasoncosgrove47)
 
