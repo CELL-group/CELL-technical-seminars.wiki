@@ -11,3 +11,9 @@
 * **Areas of expertise**: computing cluster, sequencing, mapping.
 * **Technical skills**: RNA-seq analysis, demultiplexing, Python and bash.
 * **Contact details**: [Mail](https://github.com/mbahin/Minos/blob/master/mail.png), [GitHub account](https://github.com/mbahin)
+
+## Josh Waterfall (Institut Curie, U830 and Translational Research Dept)
+* **Bio**: I am a junior group leader at Institut Curie studying the dynamic interactions between tumors and the immune system.
+* **Areas of expertise**: transcription (dys)regulation, proteogenomics, solid tumor immunology.
+* **Technical skills**: (m/total/ro/sc/long-read)RNA-seq analysis, scRNA/TCR/ATAC/CITEseq.
+* **Contact details**: [Mail](joshua.waterfall@curie.fr), [GitHub account](https://github.com/joshwaterfall)
