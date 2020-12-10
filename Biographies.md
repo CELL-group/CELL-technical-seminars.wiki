@@ -23,3 +23,11 @@
 * **Areas of expertise**: single-cell epigenomics, peak calling / pipeline & package development.
 * **Technical skills**: single cell transcriptomics, epigenomics,  R, Shiny and Python.
 * **Contact details**: [Mail](pacome.prompsy@curie.fr), [GitHub account](https://github.com/Pacomito)
+
+
+## Chunlong Chen (Institut Curie, UMR3244)
+* **Bio**: I am group leader at Institut Curie studying DNA replication program and genome instability, and it’s role in human diseases, notably cancers.
+* **Areas of expertise**: computational biology, high throughput sequencing/imaging, multi-omics analysis.
+* **Technical skills**: Repli-seq, OK-seq, scRT, cell cycle, Bionano imaging, 2nd and 3rd generation sequencing, R/Perl and bash.
+* **Contact details**: [Mail](chunlong.chen@curie.fr), [GitHub account](https://github.com/CL-CHEN-Lab)
+
