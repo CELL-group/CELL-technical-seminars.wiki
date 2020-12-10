@@ -17,3 +17,9 @@
 * **Areas of expertise**: transcription (dys)regulation, proteogenomics, solid tumor immunology.
 * **Technical skills**: (m/total/ro/sc/long-read)RNA-seq analysis, scRNA/TCR/ATAC/CITEseq.
 * **Contact details**: [Mail](joshua.waterfall@curie.fr), [GitHub account](https://github.com/joshwaterfall)
+
+## Pacome Prompsy (Institut Curie, UMR3244)
+* **Bio**: I am a research engineer in Vallot Lab developing single-cell pipelines & analysis tools for the epigenome.
+* **Areas of expertise**: single-cell epigenomics, peak calling / pipeline & package development.
+* **Technical skills**: single cell transcriptomics, epigenomics,  R, Shiny and Python.
+* **Contact details**: [Mail](pacome.prompsy@curie.fr), [GitHub account](https://github.com/Pacomito)
