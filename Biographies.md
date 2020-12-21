@@ -1,10 +1,8 @@
-
 ## Jason Cosgrove (Institut Curie, UMR168)
 * **Bio**: I am a postdoctoral researcher in the Perié team at Institut Curie using single cell (experimental and computational) approaches to study hematopoiesis.
 * **Areas of expertise**: immunometabolism, single-cell -omics, and systems biology
 * **Technical skills**: single cell transcriptomics, network analysis, agent-based modelling, R and Java.
 * **Contact details**: [Mail](jason.cosgrove@curie.fr), [GitHub account](https://github.com/jasoncosgrove47)
-
 
 ## Mathieu Bahin (ESPCI)
 * **Bio**: I am an engineer working in collaboration with the LBC at ESPCI. I analyze and give feedback on sequencing data from home-made single-cell protocols.
@@ -24,10 +22,14 @@
 * **Technical skills**: single cell transcriptomics, epigenomics,  R, Shiny and Python.
 * **Contact details**: [Mail](pacome.prompsy@curie.fr), [GitHub account](https://github.com/Pacomito)
 
-
 ## Chunlong Chen (Institut Curie, UMR3244)
 * **Bio**: I am group leader at Institut Curie studying DNA replication program and genome instability, and it’s role in human diseases, notably cancers.
 * **Areas of expertise**: computational biology, high throughput sequencing/imaging, multi-omics analysis.
 * **Technical skills**: Repli-seq, OK-seq, scRT, cell cycle, Bionano imaging, 2nd and 3rd generation sequencing, R/Perl and bash.
 * **Contact details**: [Mail](chunlong.chen@curie.fr), [GitHub account](https://github.com/CL-CHEN-Lab)
 
+## Paul Gueguen (Institut Curie, U932)
+* **Bio**: I am a PhD student at Institut Curie in Amigorena / Waterfall teams, analyzing tumor-infiltrating single-cell datasets.
+* **Areas of expertise**: immunology (T cells and Myeloids mainly), scRNA-seq, scTCR-seq in solid-tumors.
+* **Technical skills**: clustering, pseudotime reconstruction, cell mapping, cell-cell communications, quantifying differentiation processes.
+* **Contact details**: [Mail](paul.gueguen@curie.fr), [GitHub account](https://github.com/p-gueguen)
