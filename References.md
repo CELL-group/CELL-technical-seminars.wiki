@@ -7,6 +7,7 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
   - Interesting control datasets
 
 ## Single-cell group talks
+- 26/01/21: [Batch correction methods for scRNAseq](https://github.com/single-cell-OPEN-group/CELL-technical-seminars/blob/main/Presentations/210126_Becht_Data_integration.pptx), Etienne Becht
 - 19/11/20
   - Identification of cell cycle phase for each cell (python package), Clarice Groeneveld
   - Using cell cycle phases as a confounding factor in statistical models – motivation, how to and illustration, Andrei Zinovyev
