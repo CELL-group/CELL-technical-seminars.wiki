@@ -14,6 +14,7 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
 - 06/11/20
   - [Demultiplexing from FASTQ files to count matrix](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Blivet_Demultiplexing.pdf), Gaël Blivet
   - [Pre-processing of scRNAseq data: steps, motivations and limitations](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/201106_Becht_Pre-processing.pptx), Etienne Becht
+- 29/10/20: [Reproducible Research in Computational Biology](https://github.com/single-cell-OPEN-group/CELL-technical-seminars/blob/main/Presentations/201029_Servant_Reproducible_research.pdf), Nicolas Servant
 - 24/09/20
   - [Overview of scRNA-seq typical analytical steps with emphasize on known difficulties](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Blivet_QC.pdf), Gaël Blivet
   - [Single-cell trajectories reconstruction: ideas, methods and problems](https://github.com/single-cell-OPEN-group/State-of-the-art-analyses/blob/main/Presentations/200924_Zinovyev_Trajectory.pdf), Andrei Zinovyev
