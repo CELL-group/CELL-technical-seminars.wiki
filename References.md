@@ -1,6 +1,7 @@
 This page aims at keeping track of quality references regarding single-cell analysis.
 
 ## Bibliography
+- [Tutorial: guidelines for the computational analysis of single-cell RNA sequencing data](https://www.nature.com/articles/s41596-020-00409-w), Andrews et al. Nature protocols 2021
 - [Current best practices in single-cell RNA-seq
 analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), Luecken et al. Molecular Systems Biology 2019
 - [Feature selection and dimension reduction for single-cell RNA-Seq based on a multinomial model](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1861-6), Townes et al. Genome Biology 2019
