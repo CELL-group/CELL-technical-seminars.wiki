@@ -8,7 +8,7 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
   - Interesting control datasets
 
 ## Single-cell group talks
-- 13/04/21: Single-nucleus RNA sequencing of longitudinal hepatoblastoma samples to explore phenotypic plasticity, Amélie Roehrig
+- 13/04/21: [Single-nucleus RNA sequencing of longitudinal hepatoblastoma samples to explore phenotypic plasticity](https://github.com/CELL-group/CELL-technical-seminars/blob/main/Presentations/210413_Roehrig_snRNA-seq.pdf), Amélie Roehrig
 - 16/03/21: [Analysis of scATACseq using the R package ArchR](https://github.com/CELL-group/CELL-technical-seminars/blob/main/Presentations/210316_Richer_ArchR.pdf), Wilfrid Richer
 - 26/01/21: [Batch correction methods for scRNAseq](https://github.com/single-cell-OPEN-group/CELL-technical-seminars/blob/main/Presentations/210126_Becht_Data_integration.pptx), Etienne Becht
 - 19/11/20
