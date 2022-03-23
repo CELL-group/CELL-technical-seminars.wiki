@@ -8,6 +8,7 @@ analysis: a tutorial](https://www.embopress.org/doi/pdf/10.15252/msb.20188746), 
   - Interesting control datasets
 
 ## Single-cell group talks
+- 21/03/22: Single-nucleus Multiome (joint RNA-seq + ATAC-seq) analyses of frozen hepatoblastoma tissues, Amélie Roehrig
 - 21/09/21: [Spatial exploration of the tumor microenvironment in renal cell cancer](https://github.com/CELL-group/CELL-technical-seminars/blob/main/Presentations/210921_Meylan_Spatial.pdf), Maxime Meylan
 - 29/06/21: Single Cell Approaches in Immunometabolism, Jason Cosgrove
 - 13/04/21: [Single-nucleus RNA sequencing of longitudinal hepatoblastoma samples to explore phenotypic plasticity](https://github.com/CELL-group/CELL-technical-seminars/blob/main/Presentations/210413_Roehrig_snRNA-seq.pdf), Amélie Roehrig
